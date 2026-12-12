@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lantern Maze — find the way out before the light dies</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud" aria-label="Run status">
+    <div class="hud-brand">🏮 Lantern Maze</div>
+    <div class="hud-stat"><span class="hud-label">Level</span><span id="hud-level">1 / 8</span></div>
+    <div class="hud-stat hud-time">
+      <span class="hud-label">Time</span><span id="hud-time">1:15</span>
+      <div id="time-bar-track"><div id="time-bar"></div></div>
+    </div>
+    <div class="hud-stat"><span class="hud-label">Steps</span><span id="hud-steps">0</span></div>
+    <div class="hud-stat"><span class="hud-label">Keys</span><span id="hud-keys">🔑 0/0</span></div>
+    <div class="hud-stat"><span class="hud-label">Gems</span><span id="hud-gems">💎 0/5</span></div>
+    <div class="hud-stat"><span class="hud-label">Score</span><span id="hud-score">0</span></div>
+    <button id="btn-pause" class="hud-button" title="Pause (P)">⏸</button>
+    <button id="btn-mute" class="hud-button" title="Sound on/off">🔊</button>
+  </header>
+
+  <main id="stage">
+    <canvas id="game-canvas"></canvas>
+    <canvas id="minimap" width="190" height="140" aria-label="Explored map"></canvas>
+    <div id="toast" hidden></div>
+
+    <section id="panel-title" class="panel">
+      <h1>🏮 Lantern Maze</h1>
+      <p class="tagline">Eight dark mazes. One lantern. Find the glowing <strong>EXIT</strong> before time runs out — grab 🔑 keys to open locked gates and 💎 gems for score. Your map fills in as you explore.</p>
+      <p class="howto">⌨️ Arrow keys / WASD &nbsp;·&nbsp; 🖱️ Click a tile to walk there &nbsp;·&nbsp; 👆 Swipe or D-pad on mobile &nbsp;·&nbsp; P pauses</p>
+      <div id="level-select" aria-label="Choose a level"></div>
+      <button id="btn-start" class="big-button">▶ Start exploring</button>
+    </section>
+
+    <section id="panel-pause" class="panel" hidden>
+      <h2>⏸ Paused</h2>
+      <p>The lantern waits for you.</p>
+      <button id="btn-resume" class="big-button">▶ Resume</button>
+      <button id="btn-restart" class="menu-button">↻ Restart level</button>
+      <button id="btn-quit" class="menu-button">⌂ Quit to title</button>
+    </section>
+
+    <section id="panel-complete" class="panel" hidden>
+      <h2>🎉 Level complete!</h2>
+      <div id="complete-stars" aria-label="Stars earned">★★★</div>
+      <div class="result-grid">
+        <div><span>Time left</span><strong id="complete-time">0:00</strong></div>
+        <div><span>Steps</span><strong id="complete-steps">0</strong></div>
+        <div><span>Gems</span><strong id="complete-gems">0/0</strong></div>
+        <div><span>Score</span><strong id="complete-score">0</strong></div>
+      </div>
+      <p id="complete-best" class="best-line"></p>
+      <button id="btn-next" class="big-button">Next level ➜</button>
+      <button id="btn-replay" class="menu-button">↻ Replay</button>
+      <button id="btn-complete-title" class="menu-button">⌂ Title</button>
+    </section>
+
+    <section id="panel-fail" class="panel" hidden>
+      <h2>🕯️ Time's up!</h2>
+      <p>The lantern went out and the maze went dark. The way out is still in there somewhere.</p>
+      <div class="result-grid">
+        <div><span>Steps</span><strong id="fail-steps">0</strong></div>
+        <div><span>Gems</span><strong id="fail-gems">0/0</strong></div>
+        <div><span>Score</span><strong id="fail-score">0</strong></div>
+      </div>
+      <button id="btn-retry" class="big-button">↻ Try again</button>
+      <button id="btn-fail-title" class="menu-button">⌂ Title</button>
+    </section>
+
+    <section id="panel-victory" class="panel" hidden>
+      <h2>🏆 You escaped the Lantern Maze!</h2>
+      <p>All eight depths explored, every gate opened. The dawn is yours.</p>
+      <div class="result-grid">
+        <div><span>Total score</span><strong id="victory-score">0</strong></div>
+        <div><span>Total steps</span><strong id="victory-steps">0</strong></div>
+      </div>
+      <button id="btn-again" class="big-button">▶ Play again</button>
+      <button id="btn-victory-title" class="menu-button">⌂ Title</button>
+    </section>
+
+    <nav id="dpad" aria-label="Direction pad">
+      <button data-dir="north" class="dpad-up">▲</button>
+      <button data-dir="west" class="dpad-left">◀</button>
+      <button data-dir="east" class="dpad-right">▶</button>
+      <button data-dir="south" class="dpad-down">▼</button>
+    </nav>
+  </main>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
